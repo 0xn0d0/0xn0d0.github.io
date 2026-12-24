@@ -53,57 +53,6 @@ const posts = [
     </nav>
   </header>
 
-  <main>
-    <section class="section">
-      <div class="container">
-        <div class="terminal-window">
-          <div class="terminal-header">
-            <span class="terminal-title">blog.sh</span>
-          </div>
-          <div class="terminal-body">
-            <div class="output-line">
-              <span class="prompt">root@cyber</span>:<span class="prompt-path">~/blog</span>$ 
-              <span class="info">ls</span> -la
-            </div>
-            <div class="output-line" style="margin-top: 15px;">
-              <span class="comment"># Total posts:</span> <span class="success">6</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="blog-grid">
-          {posts.map((post) => (
-            <article class="blog-card">
-              <div class="blog-date">> {post.date}</div>
-              <h2 class="blog-title">{post.title}</h2>
-              <p class="blog-excerpt">{post.excerpt}</p>
-              <div class="blog-tags">
-                {post.tags.map((tag) => (
-                  <span class="tag">{tag}</span>
-                ))}
-              </div>
-              <a href={post.url ?? `/blog/${post.title.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`} target={post.url ? "_blank" : undefined} rel={post.url ? "noopener noreferrer" : undefined} class="btn" style="margin-top: 15px; display: inline-block; padding: 8px 20px; font-size: 0.85rem;">
-                read more ->
-              </a>
-            </article>
-          ))}
-        </div>
-
-        <div class="terminal-output" style="margin-top: 40px;">
-          <div class="output-line">
-            <span class="prompt">$</span> grep -r "tags" ./blog/ | wc -l
-          </div>
-          <div class="output-line">
-            <span class="success">[+] 12 unique topics covered</span>
-          </div>
-          <div class="output-line" style="margin-top: 15px;">
-            <span class="prompt">$</span> <span class="cursor"></span>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
-
   <footer>
     <div class="container">
       <p style="color: var(--text-secondary); font-size: 0.85rem;">

@@ -53,6 +53,30 @@ const posts = [
     </nav>
   </header>
 
+  <main>
+    <section class="section">
+      <div class="container">
+        <div class="blog-grid">
+          {posts.map((post) => (
+            <article class="blog-card">
+              <div class="blog-date">> {post.date}</div>
+              <h2 class="blog-title">{post.title}</h2>
+              <p class="blog-excerpt">{post.excerpt}</p>
+              <div class="blog-tags">
+                {post.tags.map((tag) => (
+                  <span class="tag">{tag}</span>
+                ))}
+              </div>
+              <a href={post.url ?? `/blog/${post.title.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`} target={post.url ? "_blank" : undefined} rel={post.url ? "noopener noreferrer" : undefined} class="btn" style="margin-top: 15px; display: inline-block; padding: 8px 20px; font-size: 0.85rem;">
+                read more ->
+              </a>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  </main>
+
   <footer>
     <div class="container">
       <p style="color: var(--text-secondary); font-size: 0.85rem;">
